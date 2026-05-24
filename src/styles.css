@@ -1,0 +1,56 @@
+@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    min-width: 320px;
+    background: #0f0f12;
+    color: #e4e1e6;
+    font-family: "Space Grotesk", Inter, system-ui, sans-serif;
+    letter-spacing: 0;
+  }
+
+  button,
+  input,
+  select {
+    font: inherit;
+  }
+}
+
+@layer components {
+  .panel {
+    @apply rounded border border-border bg-surface-mid;
+  }
+
+  .glass-panel {
+    @apply rounded border border-border bg-surface-mid/80 backdrop-blur;
+  }
+
+  .label {
+    @apply text-[11px] font-bold uppercase tracking-[0.08em] text-muted;
+  }
+
+  .metric {
+    @apply font-bold tabular-nums text-text;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded border border-primary bg-primary px-4 py-2 text-[12px] font-bold uppercase tracking-[0.08em] text-background shadow-block transition hover:-translate-y-0.5;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded border border-border bg-surface px-4 py-2 text-[12px] font-bold uppercase tracking-[0.08em] text-text transition hover:border-primary hover:text-primary;
+  }
+
+  .input {
+    @apply rounded border border-border bg-background px-3 py-2 text-sm text-text outline-none transition placeholder:text-muted/50 focus:border-primary focus:shadow-[2px_2px_0_#514532];
+  }
+}

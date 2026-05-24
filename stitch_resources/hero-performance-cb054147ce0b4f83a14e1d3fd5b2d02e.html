@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Deadlock Tracker - Hero Stats</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-variant": "#353438",
+                        "tertiary-fixed": "#e4e1ec",
+                        "background": "#131316",
+                        "primary": "#ffdca1",
+                        "secondary-fixed-dim": "#c8c5cd",
+                        "surface-tint": "#ffba20",
+                        "primary-container": "#ffb800",
+                        "surface": "#131316",
+                        "inverse-surface": "#e4e1e6",
+                        "on-tertiary-fixed-variant": "#46464e",
+                        "on-primary-fixed-variant": "#5e4200",
+                        "on-background": "#e4e1e6",
+                        "outline": "#9e8f78",
+                        "secondary-container": "#47464d",
+                        "on-secondary-fixed-variant": "#47464d",
+                        "tertiary-container": "#c5c3cd",
+                        "surface-container-high": "#2a2a2d",
+                        "on-error": "#690005",
+                        "error-container": "#93000a",
+                        "on-tertiary-container": "#515059",
+                        "on-surface": "#e4e1e6",
+                        "on-error-container": "#ffdad6",
+                        "surface-container-highest": "#353438",
+                        "tertiary": "#e1dfea",
+                        "inverse-primary": "#7c5800",
+                        "on-primary-container": "#6b4c00",
+                        "secondary": "#c8c5cd",
+                        "surface-container-low": "#1b1b1e",
+                        "primary-fixed-dim": "#ffba20",
+                        "on-primary": "#412d00",
+                        "surface-container": "#1f1f22",
+                        "secondary-fixed": "#e4e1ea",
+                        "surface-container-lowest": "#0e0e11",
+                        "tertiary-fixed-dim": "#c7c5d0",
+                        "surface-dim": "#131316",
+                        "on-tertiary-fixed": "#1b1b22",
+                        "surface-bright": "#39393c",
+                        "on-secondary": "#303036",
+                        "outline-variant": "#514532",
+                        "error": "#ffb4ab",
+                        "inverse-on-surface": "#303033",
+                        "primary-fixed": "#ffdea8",
+                        "on-primary-fixed": "#271900",
+                        "on-secondary-container": "#b6b4bc",
+                        "on-secondary-fixed": "#1b1b21",
+                        "on-tertiary": "#303038",
+                        "on-surface-variant": "#d5c4ab"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "gutter": "16px",
+                        "stack-md": "16px",
+                        "margin-desktop": "32px",
+                        "stack-sm": "8px",
+                        "stack-lg": "24px",
+                        "container-max": "1440px",
+                        "margin-mobile": "16px",
+                        "stack-xs": "4px",
+                        "unit": "4px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Space Grotesk"],
+                        "headline-sm": ["Space Grotesk"],
+                        "label-md": ["Space Grotesk"],
+                        "display-lg": ["Space Grotesk"],
+                        "body-lg": ["Space Grotesk"],
+                        "body-md": ["Space Grotesk"],
+                        "body-sm": ["Space Grotesk"],
+                        "mono-data": ["Space Grotesk"],
+                        "headline-md": ["Space Grotesk"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["32px", { "lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "headline-sm": ["20px", { "lineHeight": "1.4", "fontWeight": "600" }],
+                        "label-md": ["12px", { "lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "display-lg": ["48px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "body-md": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "body-sm": ["14px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "mono-data": ["14px", { "lineHeight": "1", "fontWeight": "500" }],
+                        "headline-md": ["24px", { "lineHeight": "1.3", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { background-color: #0F0F12; color: #e4e1e6; }
+        .glass-panel { background: rgba(30, 30, 36, 0.8); backdrop-filter: blur(12px); border: 1px solid #2D2D35; }
+        .data-row { border-bottom: 1px solid #2D2D35; }
+        .data-row:last-child { border-bottom: none; }
+        .data-row:hover { background-color: #1b1b1e; border-left: 2px solid #FFB800; padding-left: 14px; }
+        .stat-glow { text-shadow: 0 0 8px rgba(255, 184, 0, 0.3); }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0F0F12; }
+        ::-webkit-scrollbar-thumb { background: #2D2D35; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #47464d; }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md antialiased overflow-x-hidden">
+<!-- TopNavBar -->
+<nav class="hidden md:flex sticky top-0 z-40 items-center justify-between px-margin-desktop h-16 w-full backdrop-blur-md bg-surface/80 bg-surface-container dark:bg-surface-container ml-64" style="width: calc(100% - 256px);">
+<div class="flex items-center">
+<span class="text-primary font-body-md text-body-md">Deadlock Tracker</span>
+</div>
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-4 text-on-surface-variant">
+<button class="hover:text-primary transition-colors focus-within:ring-1 focus-within:ring-primary p-1 rounded"><span class="material-symbols-outlined">notifications</span></button>
+<button class="hover:text-primary transition-colors focus-within:ring-1 focus-within:ring-primary p-1 rounded"><span class="material-symbols-outlined">settings</span></button>
+</div>
+<div class="text-primary font-label-md text-label-md bg-surface-container-high px-3 py-1.5 rounded border border-outline-variant">
+                API Status: Online
+            </div>
+</div>
+</nav>
+<!-- SideNavBar -->
+<nav class="fixed left-0 top-0 h-full flex flex-col h-screen w-64 border-r border-outline-variant bg-surface-container-low bg-surface dark:bg-surface z-50">
+<div class="p-6 border-b border-outline-variant">
+<div class="flex items-center gap-3 mb-4">
+<img alt="User Profile Avatar" class="w-10 h-10 rounded object-cover border border-outline-variant" data-alt="A close up portrait of a young man in a dimly lit, high tech command center environment. The lighting is moody with slate gray and amber accents. He looks focused and intense." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBegkgPk9jqAyeO4UXvq5DrxRm1oBG3H4M-AVdN6hVgX4YtmdFnBrwJt4OZ78-i9SgCBYcZXoOqWDUprowclw7lbQ9maUz2I770gFueVBSDcbD09XbdkaHlKvrKU99kXRbKQ6HYQ3YehhalJ7eWcUf_WxowSyJvgrY198zbCQrIT95LJiPWC0OutBEqqVbCilWNX6tayDNjbfMApqYs5gOECmRZKHx73cnDEOOVry5W180iAhUoZAmJeB9kzPt-Rzvc0vOqcZa6dCCx"/>
+<div>
+<h1 class="font-headline-sm text-headline-sm text-on-surface">Shroud</h1>
+<p class="font-label-md text-label-md text-on-surface-variant">Elite Analytics</p>
+</div>
+</div>
+<div class="text-headline-md font-headline-md font-bold text-primary dark:text-primary tracking-tight">Deadlock Tracker</div>
+</div>
+<div class="flex-1 overflow-y-auto py-4 px-2 space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-variant hover:text-on-surface transition-colors rounded hover:bg-surface-variant dark:hover:bg-surface-variant transition-all duration-200 ease-in-out active:scale-95 font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">search</span>
+                Search
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-variant hover:text-on-surface transition-colors rounded hover:bg-surface-variant dark:hover:bg-surface-variant transition-all duration-200 ease-in-out active:scale-95 font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">person</span>
+                Profile
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-variant hover:text-on-surface transition-colors rounded hover:bg-surface-variant dark:hover:bg-surface-variant transition-all duration-200 ease-in-out active:scale-95 font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">sports_esports</span>
+                Matches
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 bg-primary text-on-primary rounded-lg font-bold font-label-md text-label-md transition-all duration-200 ease-in-out active:scale-95" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">shield</span>
+                Heroes
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-variant hover:text-on-surface transition-colors rounded hover:bg-surface-variant dark:hover:bg-surface-variant transition-all duration-200 ease-in-out active:scale-95 font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">trending_up</span>
+                Rank
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-variant hover:text-on-surface transition-colors rounded hover:bg-surface-variant dark:hover:bg-surface-variant transition-all duration-200 ease-in-out active:scale-95 font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">inventory_2</span>
+                Assets
+            </a>
+</div>
+<div class="p-4 border-t border-outline-variant">
+<button class="w-full bg-surface-container-high border border-outline-variant text-primary font-label-md text-label-md py-2 px-4 rounded hover:bg-surface-variant transition-colors flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[16px]">refresh</span>
+                Refresh API Data
+            </button>
+</div>
+</nav>
+<!-- Main Content Canvas -->
+<main class="md:ml-64 p-margin-desktop min-h-screen">
+<!-- Header Section -->
+<header class="mb-stack-lg flex flex-col md:flex-row md:items-end justify-between gap-4">
+<div>
+<h2 class="font-display-lg text-display-lg text-on-surface mb-stack-xs">Hero Performance</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant">Comprehensive breakdown of all matches played.</p>
+</div>
+<div class="relative w-full md:w-72">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+<input class="w-full bg-surface border border-[#2D2D35] rounded pl-10 pr-4 py-2 font-body-md text-on-surface focus:outline-none focus:border-primary-container focus:ring-0 transition-all placeholder-on-surface-variant" placeholder="Filter heroes..." style="box-shadow: none;" type="text"/>
+</div>
+</header>
+<!-- Top Section: Most Played Hero (Bento Style) -->
+<section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter mb-stack-lg">
+<!-- Hero Card -->
+<div class="glass-panel rounded-lg p-6 lg:col-span-8 flex flex-col md:flex-row gap-6 items-center relative overflow-hidden">
+<!-- Background Decoration -->
+<div class="absolute -right-20 -top-20 w-64 h-64 bg-primary-container opacity-5 rounded-full blur-3xl"></div>
+<div class="w-32 h-32 md:w-48 md:h-48 shrink-0 relative">
+<img alt="Vindicta Hero Avatar" class="w-full h-full object-cover rounded border border-[#2D2D35] z-10 relative" data-alt="A highly detailed, stylized portrait of a female sci-fi sniper character. She wears a tactical dark gray suit with glowing amber accents. The background is a stark, brutalist concrete wall, dimly lit with volumetric shadows, emphasizing the neo-brutalist esports aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCgrAGren8TVHlhZEVSxnijSKMbxCNJ2lAHyjm4-tmKJhjY1eAsayhur9QbrcvwIoXNKn7qyrOD1KO7raKt9bnqvcOH7dOCRlqav62alkcMVoB9gv7_ixOjDwdDFni2FJQCyuzco6V1ES4eiOHXULkU70RGVt_89wbo5GYA38myqMuTEzSLRRfZMHHVGVgl03wmFg3ZGMoBiYTCugapNdUxX6_2fa-QHtVwQwNzTMCvsU9Xvux9J6vKfA5LUtWafAnLP94s40UvoiYa"/>
+<div class="absolute inset-0 bg-gradient-to-tr from-surface/80 to-transparent rounded z-20"></div>
+</div>
+<div class="flex-1 z-30">
+<div class="inline-block px-2 py-1 bg-surface-container-high border border-[#2D2D35] rounded text-primary font-label-md text-label-md mb-2">MOST PLAYED</div>
+<h3 class="font-headline-lg text-headline-lg text-on-surface mb-1">Vindicta</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6">Sniper / High Damage / Low Mobility</p>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+<div>
+<div class="font-label-md text-label-md text-on-surface-variant mb-1">MATCHES</div>
+<div class="font-mono-data text-[24px] font-bold text-on-surface">342</div>
+</div>
+<div>
+<div class="font-label-md text-label-md text-on-surface-variant mb-1">WIN RATE</div>
+<div class="font-mono-data text-[24px] font-bold text-primary-container stat-glow">68.4%</div>
+</div>
+<div>
+<div class="font-label-md text-label-md text-on-surface-variant mb-1">KDA</div>
+<div class="font-mono-data text-[24px] font-bold text-on-surface">4.2</div>
+</div>
+<div>
+<div class="font-label-md text-label-md text-on-surface-variant mb-1">AVG DMG</div>
+<div class="font-mono-data text-[24px] font-bold text-on-surface">42.1k</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Mini Stats Panels -->
+<div class="lg:col-span-4 flex flex-col gap-gutter">
+<div class="glass-panel rounded-lg p-4 flex-1 flex flex-col justify-center">
+<div class="flex items-center justify-between mb-2">
+<span class="font-label-md text-label-md text-on-surface-variant uppercase">Highest Win %</span>
+<span class="material-symbols-outlined text-primary-container text-[18px]">trending_up</span>
+</div>
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded bg-[#2D2D35] overflow-hidden">
+<img alt="Infernus Hero Icon" class="w-full h-full object-cover opacity-80 mix-blend-luminosity" data-alt="A close up of a stylized flaming fist or fiery logo against a pitch black background. The flames are intensely bright amber and yellow, standing out starkly in the brutalist, high-contrast dark mode environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBs_RF6XCPn7SIvycW4I1AgHFLbXQYi0oSMCQ8bdhyxROFP_IgAIGDBS0Swt0U9pOB41YJ-uv5Vi8ikJZDlmM_cskYDuJEy5l7ob0aZTGaFXrbnS0j8rrd_FUt-9Hzi7DAAx4KBAkx0eI9Pj3woKst0Swlw8j7aK3gVR3bKQ28RuYcQD0B3YdFo2lPSuvHKymE9fiuin4MIk0z0ar9qOZSCLYt3wClEuxMUtzKatleISBvEoAKExki2YVB9EBDR17ndB1fu1zRgcJIi"/>
+</div>
+<div>
+<div class="font-headline-sm text-headline-sm text-on-surface">Infernus</div>
+<div class="font-mono-data text-mono-data text-primary">72.1% <span class="text-on-surface-variant text-[12px] font-normal">(84 matches)</span></div>
+</div>
+</div>
+</div>
+<div class="glass-panel rounded-lg p-4 flex-1 flex flex-col justify-center">
+<div class="flex items-center justify-between mb-2">
+<span class="font-label-md text-label-md text-on-surface-variant uppercase">Highest Avg Kills</span>
+<span class="material-symbols-outlined text-[#ffb4ab] text-[18px]">swords</span>
+</div>
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded bg-[#2D2D35] overflow-hidden">
+<img alt="Wraith Hero Icon" class="w-full h-full object-cover opacity-80 mix-blend-luminosity" data-alt="A minimalist, geometric icon of a ghostly, hooded figure rendered in sharp, intersecting lines on a dark slate gray background. The design is stark and technical, fitting a high-density esports dashboard." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCq6ogJGds7PogiMAwwSp1MOwNhhb2uQo2ABqx_pA5eeFmsJqIG4mlLYmNc6fXVs6054V60xgl57Y0T-6UCdpCSGMMhfMJWHbDplsnhvWPTGyGJ8ZxXL8QI_h2n0dLhILFGSaFzomjoog9Dur16hgGa0vy_AzYqPx9UrDZw41cf5rv6CFHEVh7vHGkXh6h7_SqQ6ec30IcP6qdzcA45941_BxF-LLZNcmMcnseWO4Dbbw7P0FSZKTDFNUW8TsrczHedGedq1q21Dtzx"/>
+</div>
+<div>
+<div class="font-headline-sm text-headline-sm text-on-surface">Wraith</div>
+<div class="font-mono-data text-mono-data text-[#ffb4ab]">18.4 <span class="text-on-surface-variant text-[12px] font-normal">/ match</span></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Data Table Section -->
+<section class="glass-panel rounded-lg overflow-hidden border border-[#2D2D35]">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-[#1E1E24] border-b border-[#2D2D35]">
+<th class="p-4 font-label-md text-label-md text-on-surface-variant uppercase cursor-pointer hover:text-on-surface transition-colors">
+<div class="flex items-center gap-1">Hero Name <span class="material-symbols-outlined text-[14px]">arrow_drop_down</span></div>
+</th>
+<th class="p-4 font-label-md text-label-md text-on-surface-variant uppercase cursor-pointer hover:text-on-surface transition-colors">
+<div class="flex items-center gap-1">Matches <span class="material-symbols-outlined text-[14px] opacity-0">arrow_drop_down</span></div>
+</th>
+<th class="p-4 font-label-md text-label-md text-on-surface-variant uppercase cursor-pointer hover:text-on-surface transition-colors">
+<div class="flex items-center gap-1">Win % <span class="material-symbols-outlined text-[14px] opacity-0">arrow_drop_down</span></div>
+</th>
+<th class="p-4 font-label-md text-label-md text-on-surface-variant uppercase cursor-pointer hover:text-on-surface transition-colors">
+<div class="flex items-center gap-1">KDA <span class="material-symbols-outlined text-[14px] opacity-0">arrow_drop_down</span></div>
+</th>
+<th class="p-4 font-label-md text-label-md text-on-surface-variant uppercase cursor-pointer hover:text-on-surface transition-colors">
+<div class="flex items-center gap-1">Avg Damage <span class="material-symbols-outlined text-[14px] opacity-0">arrow_drop_down</span></div>
+</th>
+<th class="p-4 font-label-md text-label-md text-on-surface-variant uppercase cursor-pointer hover:text-on-surface transition-colors">
+<div class="flex items-center gap-1">Avg Net Worth <span class="material-symbols-outlined text-[14px] opacity-0">arrow_drop_down</span></div>
+</th>
+</tr>
+</thead>
+<tbody class="font-mono-data text-mono-data">
+<!-- Row 1 -->
+<tr class="data-row px-4 transition-all duration-150">
+<td class="p-4 font-body-md text-on-surface flex items-center gap-3">
+<div class="w-8 h-8 bg-surface-container-high rounded border border-[#2D2D35]"></div>
+                                Vindicta
+                            </td>
+<td class="p-4 text-on-surface">342</td>
+<td class="p-4 text-primary-container">68.4%</td>
+<td class="p-4 text-on-surface">4.2</td>
+<td class="p-4 text-on-surface">42,150</td>
+<td class="p-4 text-on-surface">28,400</td>
+</tr>
+<!-- Row 2 -->
+<tr class="data-row px-4 transition-all duration-150">
+<td class="p-4 font-body-md text-on-surface flex items-center gap-3">
+<div class="w-8 h-8 bg-surface-container-high rounded border border-[#2D2D35]"></div>
+                                Seven
+                            </td>
+<td class="p-4 text-on-surface">215</td>
+<td class="p-4 text-on-surface">54.2%</td>
+<td class="p-4 text-on-surface">3.8</td>
+<td class="p-4 text-on-surface">38,900</td>
+<td class="p-4 text-on-surface">26,100</td>
+</tr>
+<!-- Row 3 -->
+<tr class="data-row px-4 transition-all duration-150">
+<td class="p-4 font-body-md text-on-surface flex items-center gap-3">
+<div class="w-8 h-8 bg-surface-container-high rounded border border-[#2D2D35]"></div>
+                                Wraith
+                            </td>
+<td class="p-4 text-on-surface">189</td>
+<td class="p-4 text-on-surface">51.8%</td>
+<td class="p-4 text-on-surface">4.5</td>
+<td class="p-4 text-on-surface">35,200</td>
+<td class="p-4 text-on-surface">24,800</td>
+</tr>
+<!-- Row 4 -->
+<tr class="data-row px-4 transition-all duration-150">
+<td class="p-4 font-body-md text-on-surface flex items-center gap-3">
+<div class="w-8 h-8 bg-surface-container-high rounded border border-[#2D2D35]"></div>
+                                Infernus
+                            </td>
+<td class="p-4 text-on-surface">84</td>
+<td class="p-4 text-primary-container">72.1%</td>
+<td class="p-4 text-on-surface">3.1</td>
+<td class="p-4 text-on-surface">45,600</td>
+<td class="p-4 text-on-surface">31,200</td>
+</tr>
+<!-- Row 5 -->
+<tr class="data-row px-4 transition-all duration-150">
+<td class="p-4 font-body-md text-on-surface flex items-center gap-3">
+<div class="w-8 h-8 bg-surface-container-high rounded border border-[#2D2D35]"></div>
+                                Dynamo
+                            </td>
+<td class="p-4 text-on-surface">62</td>
+<td class="p-4 text-[#ffb4ab]">48.3%</td>
+<td class="p-4 text-on-surface">2.2</td>
+<td class="p-4 text-on-surface">22,400</td>
+<td class="p-4 text-on-surface">19,500</td>
+</tr>
+<!-- Row 6 -->
+<tr class="data-row px-4 transition-all duration-150">
+<td class="p-4 font-body-md text-on-surface flex items-center gap-3">
+<div class="w-8 h-8 bg-surface-container-high rounded border border-[#2D2D35]"></div>
+                                Abrams
+                            </td>
+<td class="p-4 text-on-surface">45</td>
+<td class="p-4 text-on-surface">55.5%</td>
+<td class="p-4 text-on-surface">2.8</td>
+<td class="p-4 text-on-surface">31,000</td>
+<td class="p-4 text-on-surface">25,400</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="p-4 border-t border-[#2D2D35] flex items-center justify-between text-on-surface-variant font-label-md text-label-md bg-[#1E1E24]">
+<span>Showing 1-6 of 21 Heroes</span>
+<div class="flex gap-2">
+<button class="px-3 py-1 border border-[#2D2D35] rounded hover:bg-surface-variant transition-colors disabled:opacity-50" disabled="">Prev</button>
+<button class="px-3 py-1 border border-[#2D2D35] rounded hover:bg-surface-variant transition-colors">Next</button>
+</div>
+</div>
+</section>
+</main>
+</body></html>

@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Deadlock Tracker - Rank Progression</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-variant": "#353438",
+                        "tertiary-fixed": "#e4e1ec",
+                        "background": "#131316",
+                        "primary": "#ffdca1",
+                        "secondary-fixed-dim": "#c8c5cd",
+                        "surface-tint": "#ffba20",
+                        "primary-container": "#ffb800",
+                        "surface": "#131316",
+                        "inverse-surface": "#e4e1e6",
+                        "on-tertiary-fixed-variant": "#46464e",
+                        "on-primary-fixed-variant": "#5e4200",
+                        "on-background": "#e4e1e6",
+                        "outline": "#9e8f78",
+                        "secondary-container": "#47464d",
+                        "on-secondary-fixed-variant": "#47464d",
+                        "tertiary-container": "#c5c3cd",
+                        "surface-container-high": "#2a2a2d",
+                        "on-error": "#690005",
+                        "error-container": "#93000a",
+                        "on-tertiary-container": "#515059",
+                        "on-surface": "#e4e1e6",
+                        "on-error-container": "#ffdad6",
+                        "surface-container-highest": "#353438",
+                        "tertiary": "#e1dfea",
+                        "inverse-primary": "#7c5800",
+                        "on-primary-container": "#6b4c00",
+                        "secondary": "#c8c5cd",
+                        "surface-container-low": "#1b1b1e",
+                        "primary-fixed-dim": "#ffba20",
+                        "on-primary": "#412d00",
+                        "surface-container": "#1f1f22",
+                        "secondary-fixed": "#e4e1ea",
+                        "surface-container-lowest": "#0e0e11",
+                        "tertiary-fixed-dim": "#c7c5d0",
+                        "surface-dim": "#131316",
+                        "on-tertiary-fixed": "#1b1b22",
+                        "surface-bright": "#39393c",
+                        "on-secondary": "#303036",
+                        "outline-variant": "#514532",
+                        "error": "#ffb4ab",
+                        "inverse-on-surface": "#303033",
+                        "primary-fixed": "#ffdea8",
+                        "on-primary-fixed": "#271900",
+                        "on-secondary-container": "#b6b4bc",
+                        "on-secondary-fixed": "#1b1b21",
+                        "on-tertiary": "#303038",
+                        "on-surface-variant": "#d5c4ab"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "gutter": "16px",
+                        "stack-md": "16px",
+                        "margin-desktop": "32px",
+                        "stack-sm": "8px",
+                        "stack-lg": "24px",
+                        "container-max": "1440px",
+                        "margin-mobile": "16px",
+                        "stack-xs": "4px",
+                        "unit": "4px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Space Grotesk"],
+                        "headline-sm": ["Space Grotesk"],
+                        "label-md": ["Space Grotesk"],
+                        "display-lg": ["Space Grotesk"],
+                        "body-lg": ["Space Grotesk"],
+                        "body-md": ["Space Grotesk"],
+                        "body-sm": ["Space Grotesk"],
+                        "mono-data": ["Space Grotesk"],
+                        "headline-md": ["Space Grotesk"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["32px", { "lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "headline-sm": ["20px", { "lineHeight": "1.4", "fontWeight": "600" }],
+                        "label-md": ["12px", { "lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "display-lg": ["48px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "body-md": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "body-sm": ["14px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "mono-data": ["14px", { "lineHeight": "1", "fontWeight": "500" }],
+                        "headline-md": ["24px", { "lineHeight": "1.3", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { background-color: #0F0F12; color: #e4e1e6; }
+        .glass-panel {
+            background-color: rgba(30, 30, 36, 0.8);
+            backdrop-filter: blur(12px);
+            border: 1px solid #2D2D35;
+        }
+        .data-border { border: 1px solid #2D2D35; }
+        .glow-hover:hover { border-color: #FFB800; box-shadow: 0 0 0 2px rgba(255,184,0,0.2); }
+    </style>
+</head>
+<body class="font-body-md bg-background text-on-background min-h-screen flex">
+<!-- SideNavBar -->
+<nav class="hidden md:flex h-screen w-64 border-r border-outline-variant bg-surface-container-low fixed left-0 top-0 flex-col z-50">
+<div class="p-6">
+<h1 class="text-headline-md font-headline-md font-bold text-primary dark:text-primary tracking-tight">Deadlock Tracker</h1>
+<p class="font-label-md text-label-md text-on-surface-variant mt-1">Elite Analytics</p>
+</div>
+<div class="flex-1 px-4 py-2 space-y-2">
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-variant hover:text-on-surface transition-colors rounded-lg transition-all duration-200 ease-in-out active:scale-95" href="#">
+<span class="material-symbols-outlined" data-icon="search">search</span>
+<span class="font-label-md text-label-md">Search</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-variant hover:text-on-surface transition-colors rounded-lg transition-all duration-200 ease-in-out active:scale-95" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-label-md text-label-md">Profile</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-variant hover:text-on-surface transition-colors rounded-lg transition-all duration-200 ease-in-out active:scale-95" href="#">
+<span class="material-symbols-outlined" data-icon="sports_esports">sports_esports</span>
+<span class="font-label-md text-label-md">Matches</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-variant hover:text-on-surface transition-colors rounded-lg transition-all duration-200 ease-in-out active:scale-95" href="#">
+<span class="material-symbols-outlined" data-icon="shield">shield</span>
+<span class="font-label-md text-label-md">Heroes</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 bg-primary text-on-primary rounded-lg font-bold transition-all duration-200 ease-in-out active:scale-95" href="#">
+<span class="material-symbols-outlined" data-icon="trending_up">trending_up</span>
+<span class="font-label-md text-label-md">Rank</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-variant hover:text-on-surface transition-colors rounded-lg transition-all duration-200 ease-in-out active:scale-95" href="#">
+<span class="material-symbols-outlined" data-icon="inventory_2">inventory_2</span>
+<span class="font-label-md text-label-md">Assets</span>
+</a>
+</div>
+<div class="p-4 border-t border-outline-variant">
+<button class="w-full py-2 px-4 bg-surface-variant text-on-surface hover:bg-primary-container hover:text-on-primary rounded font-label-md text-label-md transition-colors flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-sm" data-icon="refresh">refresh</span>
+                Refresh API Data
+            </button>
+</div>
+</nav>
+<!-- Main Content Wrapper -->
+<div class="flex-1 md:ml-64 flex flex-col min-h-screen">
+<!-- TopNavBar -->
+<header class="sticky top-0 z-40 flex items-center justify-between px-margin-desktop h-16 w-full border-b border-outline-variant backdrop-blur-md bg-surface/80">
+<div class="flex items-center">
+<div class="relative focus-within:ring-1 focus-within:ring-primary rounded">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+<input class="bg-surface-container-low border border-outline-variant rounded pl-10 pr-4 py-1.5 text-body-sm font-body-sm text-on-surface focus:outline-none focus:border-primary w-64 data-border transition-colors" placeholder="Search Players..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="flex gap-2">
+<button class="text-on-surface-variant hover:text-primary transition-colors p-2 rounded-full hover:bg-surface-variant">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="text-on-surface-variant hover:text-primary transition-colors p-2 rounded-full hover:bg-surface-variant">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+</div>
+<div class="flex items-center gap-2 px-3 py-1 bg-surface-container-low rounded border border-outline-variant">
+<div class="w-2 h-2 rounded-full bg-green-500"></div>
+<span class="font-label-md text-label-md text-on-surface">API Status: Online</span>
+</div>
+</div>
+</header>
+<!-- Canvas -->
+<main class="flex-1 p-margin-mobile md:p-margin-desktop max-w-container-max mx-auto w-full">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter">
+<!-- Hero Rank Badge Area (Top Full Width) -->
+<section class="col-span-1 md:col-span-12 glass-panel rounded-xl p-stack-lg flex flex-col md:flex-row items-center justify-between gap-stack-lg relative overflow-hidden">
+<div class="absolute inset-0 bg-gradient-to-r from-primary-container/5 to-transparent pointer-events-none"></div>
+<div class="flex items-center gap-stack-lg z-10">
+<div class="w-32 h-32 md:w-40 md:h-40 rounded-full border-4 border-primary-container flex items-center justify-center bg-surface-container shadow-[0_0_15px_rgba(255,184,0,0.3)] shrink-0">
+<span class="font-display-lg text-display-lg text-primary-container">E2</span>
+</div>
+<div class="flex flex-col">
+<h2 class="font-headline-lg text-headline-lg text-on-surface mb-1">Eternal II</h2>
+<div class="flex items-center gap-2 mb-stack-sm">
+<span class="font-mono-data text-mono-data text-primary">3,450 MMR</span>
+<span class="material-symbols-outlined text-primary text-sm cursor-help" title="Estimated Matchmaking Rating based on API aggregation.">info</span>
+</div>
+<div class="w-full md:w-64 max-w-full mt-2">
+<div class="flex justify-between font-label-md text-label-md text-on-surface-variant mb-1">
+<span>Progress to Eternal III</span>
+<span>85%</span>
+</div>
+<div class="w-full h-1 bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-primary-container" style="width: 85%;"></div>
+</div>
+<div class="font-label-md text-[10px] text-on-surface-variant mt-1 text-right">~50 MMR Needed</div>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4 w-full md:w-auto z-10">
+<div class="p-4 bg-surface-container border border-outline-variant rounded-lg">
+<div class="font-label-md text-label-md text-on-surface-variant mb-1 uppercase">Global Rank</div>
+<div class="font-headline-sm text-headline-sm text-on-surface">#1,402</div>
+</div>
+<div class="p-4 bg-surface-container border border-outline-variant rounded-lg">
+<div class="font-label-md text-label-md text-on-surface-variant mb-1 uppercase">Top Percentile</div>
+<div class="font-headline-sm text-headline-sm text-primary">1.2%</div>
+</div>
+</div>
+</section>
+<!-- Left Column: Statistics -->
+<aside class="col-span-1 md:col-span-4 flex flex-col gap-gutter">
+<div class="glass-panel rounded-lg p-stack-md">
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-stack-md flex items-center gap-2 border-b border-outline-variant pb-2">
+<span class="material-symbols-outlined text-primary">analytics</span>
+                            Performance Stats
+                        </h3>
+<div class="space-y-3">
+<div class="flex justify-between items-center py-2 border-b border-outline-variant/50">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Win Rate (Season)</span>
+<span class="font-mono-data text-mono-data text-green-400">54.2%</span>
+</div>
+<div class="flex justify-between items-center py-2 border-b border-outline-variant/50">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Matches Played</span>
+<span class="font-mono-data text-mono-data text-on-surface">312</span>
+</div>
+<div class="flex justify-between items-center py-2 border-b border-outline-variant/50">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Avg MMR Gain/Loss</span>
+<span class="font-mono-data text-mono-data text-on-surface">+18 / -15</span>
+</div>
+<div class="flex justify-between items-center py-2">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Peak MMR</span>
+<span class="font-mono-data text-mono-data text-primary">3,510</span>
+</div>
+</div>
+</div>
+<div class="bg-surface-container p-stack-md rounded-lg border border-outline-variant">
+<h4 class="font-label-md text-label-md text-on-surface-variant uppercase mb-2">Dominant Role</h4>
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded bg-primary-container/20 flex items-center justify-center border border-primary/30">
+<span class="material-symbols-outlined text-primary">swords</span>
+</div>
+<div>
+<div class="font-headline-sm text-body-md text-on-surface">Flex / Carry</div>
+<div class="font-label-md text-[10px] text-green-400">Highest Winrate (58%)</div>
+</div>
+</div>
+</div>
+</aside>
+<!-- Center/Right Column: Chart & Recent Changes -->
+<div class="col-span-1 md:col-span-8 flex flex-col gap-gutter">
+<!-- Chart Area -->
+<div class="glass-panel rounded-lg p-stack-md min-h-[300px] flex flex-col relative">
+<div class="flex justify-between items-center mb-stack-md border-b border-outline-variant pb-2">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">MMR Progression (30 Days)</h3>
+<div class="flex gap-2">
+<span class="px-2 py-1 rounded bg-surface border border-outline-variant font-label-md text-[10px] text-on-surface cursor-pointer hover:bg-surface-variant">1W</span>
+<span class="px-2 py-1 rounded bg-primary text-on-primary font-label-md text-[10px] cursor-pointer">1M</span>
+<span class="px-2 py-1 rounded bg-surface border border-outline-variant font-label-md text-[10px] text-on-surface cursor-pointer hover:bg-surface-variant">ALL</span>
+</div>
+</div>
+<!-- Pseudo Chart Canvas (Visual Representation) -->
+<div class="flex-1 w-full relative flex items-end pt-4 pb-8 border-l border-b border-outline-variant/30 mt-4 px-2">
+<!-- Y-Axis Labels -->
+<div class="absolute left-[-40px] top-0 bottom-8 flex flex-col justify-between font-mono-data text-[10px] text-on-surface-variant items-end pr-2 h-full">
+<span>3500</span>
+<span>3400</span>
+<span>3300</span>
+</div>
+<!-- X-Axis Labels -->
+<div class="absolute bottom-[-24px] left-0 right-0 flex justify-between font-mono-data text-[10px] text-on-surface-variant px-4">
+<span>Nov 1</span>
+<span>Nov 15</span>
+<span>Nov 30</span>
+</div>
+<!-- Grid Lines -->
+<div class="absolute inset-0 top-4 bottom-8 flex flex-col justify-between pointer-events-none">
+<div class="w-full h-px bg-outline-variant/20"></div>
+<div class="w-full h-px bg-outline-variant/20"></div>
+<div class="w-full h-px bg-outline-variant/20"></div>
+</div>
+<!-- Mock Line Chart -->
+<svg class="absolute inset-0 w-full h-[calc(100%-2rem)] top-4 z-10 preserve-3d" preserveaspectratio="none" viewbox="0 0 100 100">
+<polyline fill="none" points="0,80 10,75 20,60 30,65 40,50 50,45 60,30 70,35 80,15 90,20 100,5" stroke="#FFB800" stroke-linejoin="round" stroke-width="2" vector-effect="non-scaling-stroke"></polyline>
+<!-- Current Point Indicator -->
+<circle cx="100" cy="5" fill="#FFB800" r="3" stroke="#131316" stroke-width="1.5" vector-effect="non-scaling-stroke"></circle>
+</svg>
+<!-- Area Gradient under line -->
+<svg class="absolute inset-0 w-full h-[calc(100%-2rem)] top-4 z-0 opacity-20" preserveaspectratio="none" viewbox="0 0 100 100">
+<polygon fill="url(#grad1)" points="0,100 0,80 10,75 20,60 30,65 40,50 50,45 60,30 70,35 80,15 90,20 100,5 100,100"></polygon>
+<defs>
+<lineargradient id="grad1" x1="0%" x2="0%" y1="0%" y2="100%">
+<stop offset="0%" style="stop-color:#FFB800;stop-opacity:1"></stop>
+<stop offset="100%" style="stop-color:#131316;stop-opacity:0"></stop>
+</lineargradient>
+</defs>
+</svg>
+</div>
+</div>
+<!-- Recent Changes List -->
+<div class="glass-panel rounded-lg overflow-hidden flex flex-col">
+<div class="p-stack-md border-b border-outline-variant bg-surface/50 flex justify-between items-center">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Recent Matches</h3>
+<button class="font-label-md text-label-md text-primary hover:underline">View All</button>
+</div>
+<div class="flex-1 divide-y divide-outline-variant/50">
+<!-- Match Row Positive -->
+<div class="flex items-center justify-between p-3 hover:bg-surface-variant/30 transition-colors">
+<div class="flex items-center gap-4">
+<div class="w-8 h-8 rounded bg-green-500/10 border border-green-500/30 flex items-center justify-center">
+<span class="material-symbols-outlined text-green-400 text-sm">arrow_upward</span>
+</div>
+<div>
+<div class="font-body-sm text-body-sm text-on-surface font-medium">Ranked Match - Win</div>
+<div class="font-mono-data text-[10px] text-on-surface-variant">2 hours ago • Hero: Infernus</div>
+</div>
+</div>
+<div class="text-right">
+<div class="font-mono-data text-body-md text-green-400">+15 MMR</div>
+<div class="font-mono-data text-[10px] text-on-surface-variant">3,450 Total</div>
+</div>
+</div>
+<!-- Match Row Negative -->
+<div class="flex items-center justify-between p-3 hover:bg-surface-variant/30 transition-colors">
+<div class="flex items-center gap-4">
+<div class="w-8 h-8 rounded bg-red-500/10 border border-red-500/30 flex items-center justify-center">
+<span class="material-symbols-outlined text-red-400 text-sm">arrow_downward</span>
+</div>
+<div>
+<div class="font-body-sm text-body-sm text-on-surface font-medium">Ranked Match - Loss</div>
+<div class="font-mono-data text-[10px] text-on-surface-variant">5 hours ago • Hero: Seven</div>
+</div>
+</div>
+<div class="text-right">
+<div class="font-mono-data text-body-md text-red-400">-12 MMR</div>
+<div class="font-mono-data text-[10px] text-on-surface-variant">3,435 Total</div>
+</div>
+</div>
+<!-- Match Row Positive -->
+<div class="flex items-center justify-between p-3 hover:bg-surface-variant/30 transition-colors">
+<div class="flex items-center gap-4">
+<div class="w-8 h-8 rounded bg-green-500/10 border border-green-500/30 flex items-center justify-center">
+<span class="material-symbols-outlined text-green-400 text-sm">arrow_upward</span>
+</div>
+<div>
+<div class="font-body-sm text-body-sm text-on-surface font-medium">Ranked Match - Win</div>
+<div class="font-mono-data text-[10px] text-on-surface-variant">1 day ago • Hero: Warden</div>
+</div>
+</div>
+<div class="text-right">
+<div class="font-mono-data text-body-md text-green-400">+18 MMR</div>
+<div class="font-mono-data text-[10px] text-on-surface-variant">3,447 Total</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

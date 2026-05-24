@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Deadlock Tracker - Error</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-variant": "#353438",
+                        "tertiary-fixed": "#e4e1ec",
+                        "background": "#131316",
+                        "primary": "#ffdca1",
+                        "secondary-fixed-dim": "#c8c5cd",
+                        "surface-tint": "#ffba20",
+                        "primary-container": "#ffb800",
+                        "surface": "#131316",
+                        "inverse-surface": "#e4e1e6",
+                        "on-tertiary-fixed-variant": "#46464e",
+                        "on-primary-fixed-variant": "#5e4200",
+                        "on-background": "#e4e1e6",
+                        "outline": "#9e8f78",
+                        "secondary-container": "#47464d",
+                        "on-secondary-fixed-variant": "#47464d",
+                        "tertiary-container": "#c5c3cd",
+                        "surface-container-high": "#2a2a2d",
+                        "on-error": "#690005",
+                        "error-container": "#93000a",
+                        "on-tertiary-container": "#515059",
+                        "on-surface": "#e4e1e6",
+                        "on-error-container": "#ffdad6",
+                        "surface-container-highest": "#353438",
+                        "tertiary": "#e1dfea",
+                        "inverse-primary": "#7c5800",
+                        "on-primary-container": "#6b4c00",
+                        "secondary": "#c8c5cd",
+                        "surface-container-low": "#1b1b1e",
+                        "primary-fixed-dim": "#ffba20",
+                        "on-primary": "#412d00",
+                        "surface-container": "#1f1f22",
+                        "secondary-fixed": "#e4e1ea",
+                        "surface-container-lowest": "#0e0e11",
+                        "tertiary-fixed-dim": "#c7c5d0",
+                        "surface-dim": "#131316",
+                        "on-tertiary-fixed": "#1b1b22",
+                        "surface-bright": "#39393c",
+                        "on-secondary": "#303036",
+                        "outline-variant": "#514532",
+                        "error": "#ffb4ab",
+                        "inverse-on-surface": "#303033",
+                        "primary-fixed": "#ffdea8",
+                        "on-primary-fixed": "#271900",
+                        "on-secondary-container": "#b6b4bc",
+                        "on-secondary-fixed": "#1b1b21",
+                        "on-tertiary": "#303038",
+                        "on-surface-variant": "#d5c4ab"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "gutter": "16px",
+                        "stack-md": "16px",
+                        "margin-desktop": "32px",
+                        "stack-sm": "8px",
+                        "stack-lg": "24px",
+                        "container-max": "1440px",
+                        "margin-mobile": "16px",
+                        "stack-xs": "4px",
+                        "unit": "4px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Space Grotesk"],
+                        "headline-sm": ["Space Grotesk"],
+                        "label-md": ["Space Grotesk"],
+                        "display-lg": ["Space Grotesk"],
+                        "body-lg": ["Space Grotesk"],
+                        "body-md": ["Space Grotesk"],
+                        "body-sm": ["Space Grotesk"],
+                        "mono-data": ["Space Grotesk"],
+                        "headline-md": ["Space Grotesk"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["32px", { "lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "headline-sm": ["20px", { "lineHeight": "1.4", "fontWeight": "600" }],
+                        "label-md": ["12px", { "lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "display-lg": ["48px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "body-md": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "body-sm": ["14px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "mono-data": ["14px", { "lineHeight": "1", "fontWeight": "500" }],
+                        "headline-md": ["24px", { "lineHeight": "1.3", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .glitch-effect {
+            position: relative;
+            animation: glitch-anim 2s infinite linear alternate-reverse;
+        }
+        @keyframes glitch-anim {
+            0% { clip-path: inset(20% 0 80% 0); transform: translate(-2px, 2px); }
+            20% { clip-path: inset(60% 0 10% 0); transform: translate(2px, -2px); }
+            40% { clip-path: inset(40% 0 50% 0); transform: translate(2px, 2px); }
+            60% { clip-path: inset(80% 0 5% 0); transform: translate(-2px, -2px); }
+            80% { clip-path: inset(10% 0 70% 0); transform: translate(2px, -2px); }
+            100% { clip-path: inset(30% 0 50% 0); transform: translate(-2px, 2px); }
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen flex selection:bg-primary-container selection:text-on-primary">
+<!-- SideNavBar -->
+<nav class="hidden md:flex fixed left-0 top-0 h-full flex-col h-screen w-64 border-r border-outline-variant border-r border-outline-variant bg-surface-container-low flat no shadows bg-surface dark:bg-surface text-primary dark:text-primary z-50">
+<div class="p-6">
+<h1 class="text-headline-md font-headline-md font-bold text-primary dark:text-primary tracking-tight">Deadlock Tracker</h1>
+<p class="font-label-md text-label-md text-on-surface-variant mt-1">Elite Analytics</p>
+</div>
+<div class="flex-1 px-4 flex flex-col gap-2 mt-4 overflow-y-auto">
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-variant hover:text-on-surface transition-colors hover:bg-surface-variant dark:hover:bg-surface-variant transition-all duration-200 ease-in-out active:scale-95 rounded-lg" href="#">
+<span class="material-symbols-outlined">search</span>
+<span class="font-label-md text-label-md">Search</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-variant hover:text-on-surface transition-colors hover:bg-surface-variant dark:hover:bg-surface-variant transition-all duration-200 ease-in-out active:scale-95 rounded-lg" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-md text-label-md">Profile</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-variant hover:text-on-surface transition-colors hover:bg-surface-variant dark:hover:bg-surface-variant transition-all duration-200 ease-in-out active:scale-95 rounded-lg" href="#">
+<span class="material-symbols-outlined">sports_esports</span>
+<span class="font-label-md text-label-md">Matches</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-variant hover:text-on-surface transition-colors hover:bg-surface-variant dark:hover:bg-surface-variant transition-all duration-200 ease-in-out active:scale-95 rounded-lg" href="#">
+<span class="material-symbols-outlined">shield</span>
+<span class="font-label-md text-label-md">Heroes</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-variant hover:text-on-surface transition-colors hover:bg-surface-variant dark:hover:bg-surface-variant transition-all duration-200 ease-in-out active:scale-95 rounded-lg" href="#">
+<span class="material-symbols-outlined">trending_up</span>
+<span class="font-label-md text-label-md">Rank</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-variant hover:text-on-surface transition-colors hover:bg-surface-variant dark:hover:bg-surface-variant transition-all duration-200 ease-in-out active:scale-95 rounded-lg" href="#">
+<span class="material-symbols-outlined">inventory_2</span>
+<span class="font-label-md text-label-md">Assets</span>
+</a>
+</div>
+<div class="p-4 mt-auto">
+<button class="w-full py-3 px-4 bg-surface-variant text-on-surface border border-outline-variant rounded-lg font-label-md text-label-md flex items-center justify-center gap-2 hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">refresh</span>
+                Refresh API Data
+            </button>
+</div>
+</nav>
+<!-- Main Content Area -->
+<main class="flex-1 flex flex-col md:ml-64 relative min-h-screen">
+<!-- TopNavBar (for mobile/tablet only since error page usually wants full focus, but kept as requested) -->
+<header class="sticky top-0 z-40 flex items-center justify-between px-margin-desktop h-16 w-full border-b border-outline-variant backdrop-blur-md bg-surface/80 flat no shadows bg-surface-container dark:bg-surface-container text-primary dark:text-primary md:hidden">
+<div class="flex items-center gap-4">
+<span class="text-headline-md font-headline-md font-bold text-primary tracking-tight">Deadlock Tracker</span>
+</div>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined cursor-pointer hover:text-primary transition-colors text-on-surface-variant">notifications</span>
+<span class="material-symbols-outlined cursor-pointer hover:text-primary transition-colors text-on-surface-variant">settings</span>
+</div>
+</header>
+<!-- Error Content -->
+<div class="flex-1 flex items-center justify-center p-6 md:p-12 relative overflow-hidden">
+<!-- Background pattern for Neo-Brutalist tech feel -->
+<div class="absolute inset-0 opacity-10 pointer-events-none" style="background-image: radial-gradient(circle at 2px 2px, #ffdca1 1px, transparent 0); background-size: 32px 32px;"></div>
+<div class="max-w-2xl w-full relative z-10">
+<!-- Glitch Image / Illustration placeholder -->
+<div class="w-full h-64 md:h-80 mb-stack-lg border border-outline-variant bg-surface-container-lowest relative overflow-hidden flex items-center justify-center">
+<div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1550751827-4bd374c3f58b?q=80&amp;w=2070&amp;auto=format&amp;fit=crop')] bg-cover bg-center opacity-30 mix-blend-luminosity glitch-effect" data-alt="A gritty, neo-brutalist technical illustration depicting a severed thick black fiber optic cable sparking against a stark, deep grey background. The lighting is harsh and clinical, casting sharp, unblurred shadows. A prominent, vibrant yellow warning icon overlay creates a high-contrast visual tension. The overall mood is tense, industrial, and highly digital, perfectly aligning with a dark-mode elite command center aesthetic."></div>
+<span class="material-symbols-outlined text-[120px] text-error relative z-10" style="font-variation-settings: 'FILL' 1;">warning</span>
+</div>
+<div class="bg-surface border border-outline-variant p-8 md:p-12 relative">
+<!-- Accent corner pieces for brutalist feel -->
+<div class="absolute top-0 left-0 w-4 h-4 border-t-2 border-l-2 border-primary"></div>
+<div class="absolute top-0 right-0 w-4 h-4 border-t-2 border-r-2 border-primary"></div>
+<div class="absolute bottom-0 left-0 w-4 h-4 border-b-2 border-l-2 border-primary"></div>
+<div class="absolute bottom-0 right-0 w-4 h-4 border-b-2 border-r-2 border-primary"></div>
+<h1 class="font-display-lg text-display-lg text-error mb-stack-md uppercase tracking-tight flex items-center gap-4">
+                        Connection Lost
+                    </h1>
+<div class="h-px w-full bg-outline-variant mb-stack-md"></div>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-stack-lg max-w-lg">
+                        We are unable to reach the Deadlock API. This could be due to maintenance or rate-limiting.
+                    </p>
+<div class="flex flex-col sm:flex-row gap-4">
+<button class="bg-primary-container text-on-primary font-label-md text-label-md px-8 py-4 uppercase tracking-widest hover:bg-surface-tint transition-colors border border-transparent focus-within:ring-2 focus-within:ring-primary focus-within:ring-offset-2 focus-within:ring-offset-background flex items-center justify-center gap-2">
+<span class="material-symbols-outlined">api</span>
+                            Check API Status
+                        </button>
+<button class="bg-transparent text-on-surface border border-outline-variant font-label-md text-label-md px-8 py-4 uppercase tracking-widest hover:bg-surface-variant transition-colors flex items-center justify-center gap-2">
+<span class="material-symbols-outlined">refresh</span>
+                            Retry Connection
+                        </button>
+</div>
+<div class="mt-stack-lg pt-stack-md border-t border-outline-variant flex items-center gap-2 text-on-surface-variant font-mono-data text-mono-data">
+<span class="w-2 h-2 rounded-full bg-error animate-pulse"></span>
+                        ERR_CONNECTION_REFUSED_503
+                    </div>
+</div>
+</div>
+</div>
+</main>
+<!-- Toast Notification -->
+<div class="fixed bottom-6 right-6 bg-error-container border border-error text-on-error-container p-4 flex items-center gap-3 z-50 shadow-[4px_4px_0px_0px_rgba(255,180,171,0.2)]">
+<span class="material-symbols-outlined">wifi_off</span>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md font-bold uppercase">System Alert</span>
+<span class="font-body-sm text-body-sm">API Offline</span>
+</div>
+</div>
+</body></html>

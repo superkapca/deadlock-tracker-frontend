@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Deadlock Tracker - Shroud Profile</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-variant": "#353438",
+                        "tertiary-fixed": "#e4e1ec",
+                        "background": "#131316",
+                        "primary": "#ffdca1",
+                        "secondary-fixed-dim": "#c8c5cd",
+                        "surface-tint": "#ffba20",
+                        "primary-container": "#ffb800",
+                        "surface": "#131316",
+                        "inverse-surface": "#e4e1e6",
+                        "on-tertiary-fixed-variant": "#46464e",
+                        "on-primary-fixed-variant": "#5e4200",
+                        "on-background": "#e4e1e6",
+                        "outline": "#9e8f78",
+                        "secondary-container": "#47464d",
+                        "on-secondary-fixed-variant": "#47464d",
+                        "tertiary-container": "#c5c3cd",
+                        "surface-container-high": "#2a2a2d",
+                        "on-error": "#690005",
+                        "error-container": "#93000a",
+                        "on-tertiary-container": "#515059",
+                        "on-surface": "#e4e1e6",
+                        "on-error-container": "#ffdad6",
+                        "surface-container-highest": "#353438",
+                        "tertiary": "#e1dfea",
+                        "inverse-primary": "#7c5800",
+                        "on-primary-container": "#6b4c00",
+                        "secondary": "#c8c5cd",
+                        "surface-container-low": "#1b1b1e",
+                        "primary-fixed-dim": "#ffba20",
+                        "on-primary": "#412d00",
+                        "surface-container": "#1f1f22",
+                        "secondary-fixed": "#e4e1ea",
+                        "surface-container-lowest": "#0e0e11",
+                        "tertiary-fixed-dim": "#c7c5d0",
+                        "surface-dim": "#131316",
+                        "on-tertiary-fixed": "#1b1b22",
+                        "surface-bright": "#39393c",
+                        "on-secondary": "#303036",
+                        "outline-variant": "#514532",
+                        "error": "#ffb4ab",
+                        "inverse-on-surface": "#303033",
+                        "primary-fixed": "#ffdea8",
+                        "on-primary-fixed": "#271900",
+                        "on-secondary-container": "#b6b4bc",
+                        "on-secondary-fixed": "#1b1b21",
+                        "on-tertiary": "#303038",
+                        "on-surface-variant": "#d5c4ab"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "gutter": "16px",
+                        "stack-md": "16px",
+                        "margin-desktop": "32px",
+                        "stack-sm": "8px",
+                        "stack-lg": "24px",
+                        "container-max": "1440px",
+                        "margin-mobile": "16px",
+                        "stack-xs": "4px",
+                        "unit": "4px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Space Grotesk"],
+                        "headline-sm": ["Space Grotesk"],
+                        "label-md": ["Space Grotesk"],
+                        "display-lg": ["Space Grotesk"],
+                        "body-lg": ["Space Grotesk"],
+                        "body-md": ["Space Grotesk"],
+                        "body-sm": ["Space Grotesk"],
+                        "mono-data": ["Space Grotesk"],
+                        "headline-md": ["Space Grotesk"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["32px", { "lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "headline-sm": ["20px", { "lineHeight": "1.4", "fontWeight": "600" }],
+                        "label-md": ["12px", { "lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "display-lg": ["48px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "body-md": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "body-sm": ["14px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "mono-data": ["14px", { "lineHeight": "1", "fontWeight": "500" }],
+                        "headline-md": ["24px", { "lineHeight": "1.3", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { background-color: #0F0F12; color: #e4e1e6; }
+        .glass-panel {
+            background: rgba(30, 30, 36, 0.8);
+            backdrop-filter: blur(12px);
+            border: 1px solid #2D2D35;
+        }
+        .neo-card {
+            background-color: #1E1E24;
+            border: 1px solid #2D2D35;
+        }
+        .glow-hover:hover {
+            box-shadow: inset 0 0 10px rgba(255, 184, 0, 0.2);
+            border-color: #FFB800;
+        }
+        .data-row {
+            border-bottom: 1px solid #2D2D35;
+        }
+        .data-row:last-child {
+            border-bottom: none;
+        }
+        /* Hide scrollbar for horizontal lists */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="font-body-md text-body-md min-h-screen flex flex-col md:flex-row">
+<!-- SideNavBar -->
+<nav class="hidden md:flex flex-col h-screen w-64 border-r border-outline-variant bg-surface-container-low fixed left-0 top-0 z-50">
+<div class="p-6">
+<h1 class="text-headline-md font-headline-md font-bold text-primary dark:text-primary tracking-tight">Deadlock Tracker</h1>
+<p class="text-on-surface-variant font-label-md mt-1">Elite Analytics</p>
+</div>
+<ul class="flex flex-col gap-1 px-4 flex-1">
+<li>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-variant hover:text-on-surface transition-colors rounded-DEFAULT" href="#">
+<span class="material-symbols-outlined">search</span>
+<span class="font-label-md">Search</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-3 bg-primary text-on-primary rounded-lg font-bold" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">person</span>
+<span class="font-label-md">Profile</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-variant hover:text-on-surface transition-colors rounded-DEFAULT" href="#">
+<span class="material-symbols-outlined">sports_esports</span>
+<span class="font-label-md">Matches</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-variant hover:text-on-surface transition-colors rounded-DEFAULT" href="#">
+<span class="material-symbols-outlined">shield</span>
+<span class="font-label-md">Heroes</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-variant hover:text-on-surface transition-colors rounded-DEFAULT" href="#">
+<span class="material-symbols-outlined">trending_up</span>
+<span class="font-label-md">Rank</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-variant hover:text-on-surface transition-colors rounded-DEFAULT" href="#">
+<span class="material-symbols-outlined">inventory_2</span>
+<span class="font-label-md">Assets</span>
+</a>
+</li>
+</ul>
+<div class="p-4 mt-auto">
+<button class="w-full py-3 border border-[#2D2D35] text-on-surface font-label-md rounded-DEFAULT hover:border-primary hover:text-primary transition-colors">
+                Refresh API Data
+            </button>
+</div>
+</nav>
+<!-- Main Content Area -->
+<main class="flex-1 md:ml-64 flex flex-col min-h-screen">
+<!-- TopNavBar -->
+<header class="sticky top-0 z-40 flex items-center justify-between px-margin-desktop h-16 w-full border-b border-outline-variant backdrop-blur-md bg-surface/80 hidden md:flex">
+<div class="flex items-center gap-4">
+<!-- Search could go here -->
+</div>
+<div class="flex items-center gap-6">
+<span class="font-label-md text-primary">API Status: Online</span>
+<div class="flex items-center gap-4">
+<button class="text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined">settings</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Page Content -->
+<div class="p-4 md:p-8 max-w-[1440px] mx-auto w-full space-y-6">
+<!-- Stale Data Banner -->
+<div class="bg-surface-variant border border-outline-variant rounded-DEFAULT p-3 flex items-center gap-3">
+<span class="material-symbols-outlined text-surface-tint">warning</span>
+<span class="font-body-sm text-on-surface">Match history is currently syncing. Data may be up to 5 minutes old.</span>
+</div>
+<!-- Profile Header -->
+<div class="glass-panel p-6 rounded-lg flex flex-col md:flex-row items-center md:items-start gap-6">
+<div class="w-24 h-24 rounded-full overflow-hidden border-2 border-primary shrink-0">
+<img alt="Player Avatar" class="w-full h-full object-cover" data-alt="A stylized, high-contrast avatar image suitable for an elite esports player profile. The image features a hooded figure or aggressive cybernetic mask in deep shadows with bright neon yellow/gold accents. The lighting is harsh and dramatic, fitting a premium, intense gaming tracker UI." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBiqylGF7Rqqw8BN1BsFPQrLkgR-3Ps8ADvwYbcjynCUi1gelkDgyMGRPVkFMzZUVVSK8e_xtZHj3vRVczcRfTZaGu8t_lP9VhswkLJ4dEYJlQaL81Dknncj6PNVM9xajWMm6Ce6sYGHCHOOJSZzRdgAXLdrnmZAjpfzH2euJ7mpZaaU-KDlduKJfbW_tuxgFsQYe0xf8dFMhHkWUh5Svjt8qNv7bJl7uv3J_lWCPUhdxGuu_pk0eaCesPOH8hytRaiv5CEqUMD2pF-"/>
+</div>
+<div class="flex-1 text-center md:text-left">
+<h2 class="font-display-lg text-display-lg text-on-surface m-0">Shroud</h2>
+<div class="flex flex-wrap items-center justify-center md:justify-start gap-4 mt-2">
+<span class="font-mono-data text-mono-data text-on-surface-variant bg-surface-container-low px-2 py-1 rounded">ID: 211776018</span>
+<span class="font-label-md text-label-md text-on-surface-variant">Last Updated: 5m ago</span>
+<span class="px-2 py-1 bg-surface-container text-on-surface text-[10px] font-bold uppercase tracking-wider rounded border border-[#2D2D35]">Verified Pro</span>
+</div>
+</div>
+<div class="shrink-0">
+<button class="bg-primary-container text-on-primary font-label-md px-6 py-3 rounded-DEFAULT hover:bg-surface-tint transition-colors">
+                        Compare Stats
+                    </button>
+</div>
+</div>
+<!-- Main Grid Layout -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+<!-- Left Column (Rank & Summary) -->
+<div class="md:col-span-4 flex flex-col gap-6">
+<!-- Rank Card -->
+<div class="neo-card p-6 rounded-lg flex flex-col items-center justify-center text-center relative overflow-hidden">
+<!-- Decorative background element -->
+<div class="absolute -top-10 -right-10 w-32 h-32 bg-primary/5 rounded-full blur-2xl"></div>
+<div class="w-32 h-32 mb-4">
+<img alt="Rank Badge" class="w-full h-full object-contain" data-alt="A highly detailed, metallic 3D render of a futuristic rank badge for a video game. The badge is intricate, featuring sharp angles and glowing yellow/gold energy cores against dark gunmetal plating. It represents the 'Eternal' top tier rank. The background is transparent or pure black." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCUTs0QcNFGlFJcYncyaXKnXSGQCtTo5wQWKpzZn2ntzE6jTfexF8N0p97bIt1a9Ytm6WGmDk8evLhbIU7YMZosegK3jOZL-QN2ulTrUpKOi368x_bFWrySFtZ9MD2HYKzoIJQWHkqcMVYrnkTJAsM0xADYDpnhlbMq_C6Lpgiv-anR-9cGPd0zdxWpEumoFT2W3WiPm60VhykFLGFfhwG6kBJoJNgo6smdxvq_1HJT70hw-2i-4l_waGe-mHf6t9A92kBMeK2W5Oc6"/>
+</div>
+<h3 class="font-headline-lg text-headline-lg text-primary mb-1">Eternal</h3>
+<div class="flex items-center gap-2">
+<span class="font-mono-data text-mono-data text-on-surface">MMR:</span>
+<span class="font-headline-sm text-headline-sm text-on-surface">4,892</span>
+<span class="text-surface-tint material-symbols-outlined text-[16px]">arrow_upward</span>
+</div>
+<div class="w-full mt-6">
+<div class="flex justify-between font-label-md text-label-md text-on-surface-variant mb-2">
+<span>Progress to next tier</span>
+<span>85%</span>
+</div>
+<div class="h-1 bg-[#2D2D35] rounded-full overflow-hidden">
+<div class="h-full bg-primary" style="width: 85%;"></div>
+</div>
+</div>
+</div>
+<!-- Summary Grid -->
+<div class="grid grid-cols-2 gap-4">
+<div class="neo-card p-4 rounded-lg flex flex-col">
+<span class="font-label-md text-label-md text-on-surface-variant mb-1">WIN RATE</span>
+<span class="font-headline-lg text-headline-lg text-on-surface">62<span class="text-headline-sm">%</span></span>
+</div>
+<div class="neo-card p-4 rounded-lg flex flex-col">
+<span class="font-label-md text-label-md text-on-surface-variant mb-1">KDA RATIO</span>
+<span class="font-headline-lg text-headline-lg text-on-surface">4.2</span>
+</div>
+<div class="neo-card p-4 rounded-lg flex flex-col col-span-2">
+<span class="font-label-md text-label-md text-on-surface-variant mb-1">MATCHES PLAYED</span>
+<span class="font-headline-lg text-headline-lg text-on-surface">450</span>
+</div>
+</div>
+</div>
+<!-- Right Column (Heroes & Matches) -->
+<div class="md:col-span-8 flex flex-col gap-6">
+<!-- Best Heroes -->
+<div class="neo-card p-6 rounded-lg">
+<div class="flex items-center justify-between mb-4">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Signature Heroes</h3>
+<button class="font-label-md text-label-md text-primary hover:underline">View All</button>
+</div>
+<div class="flex gap-4 overflow-x-auto no-scrollbar pb-2">
+<!-- Hero 1 -->
+<div class="flex-1 min-w-[140px] bg-surface-container-low border border-[#2D2D35] rounded p-3 flex flex-col items-center glow-hover transition-all">
+<div class="w-16 h-16 rounded mb-3 overflow-hidden border border-[#2D2D35]">
+<img alt="Vindicta" class="w-full h-full object-cover" data-alt="A close-up portrait of a female sci-fi sniper character with pale skin, dark makeup, and a sinister expression. She is rendered in a high-fidelity, gritty video game art style. Dark background with subtle rim lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA1coy8au0VIMswE44974P8pMHx-ZbDvH5a3J8S7T2K9-39A6maqG-bXnlgpKjLrlNo2FnT7pKT8wXKDNilMI9AuvSwVGeFMoKZ3TiJEaClUIZmyl47d0Y9wxtTRjzDbMgYE_KdQMFTNm4B3_PEv8R9moE-7qyS0Zkp8Vqj6J018H32H7DMlfUZReWc0POZjfx32Viry_YkI4gUTelxgIw8zoPK2EuUL3ZDOKQ2aw8TmuQtAlQt6xfGltimh5cJ-y11iwfl5NcQaQiq"/>
+</div>
+<span class="font-label-md text-label-md text-on-surface mb-1">Vindicta</span>
+<span class="font-mono-data text-mono-data text-primary">68% WR</span>
+<span class="font-body-sm text-[10px] text-on-surface-variant mt-1">120 Matches</span>
+</div>
+<!-- Hero 2 -->
+<div class="flex-1 min-w-[140px] bg-surface-container-low border border-[#2D2D35] rounded p-3 flex flex-col items-center glow-hover transition-all">
+<div class="w-16 h-16 rounded mb-3 overflow-hidden border border-[#2D2D35]">
+<img alt="Seven" class="w-full h-full object-cover" data-alt="A portrait of a mysterious, cloaked character with glowing blue electrical energy around them. High-contrast, gritty sci-fi aesthetic, similar to a hero shooter character select screen. Deep shadows." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD-X_e8qNwFtRdN-hiBd3PS2OZoAhI3q6ii6JORzYolsGGYrfF5duXIcoZP2fx34QJ6MQCBkPuj3pCUjNHPTTPBxP1UP-h5gmErv0mE81Go0Prkw_eFR5-k6ZakaKv6D-uRUzb6pwwlRCH_j9dmUpuQbtfyQwvkv9PIG5LpwgBo7YA5XPZzbXaRtwRDcp4d6c_0TM2br4q9FQBsr2bPEOi_NbrGIXr_eVo8Juhxi392tkTxN7Ta0i1gWV7Bd_L2KpPiOblEb9zbREbL"/>
+</div>
+<span class="font-label-md text-label-md text-on-surface mb-1">Seven</span>
+<span class="font-mono-data text-mono-data text-primary">65% WR</span>
+<span class="font-body-sm text-[10px] text-on-surface-variant mt-1">95 Matches</span>
+</div>
+<!-- Hero 3 -->
+<div class="flex-1 min-w-[140px] bg-surface-container-low border border-[#2D2D35] rounded p-3 flex flex-col items-center glow-hover transition-all">
+<div class="w-16 h-16 rounded mb-3 overflow-hidden border border-[#2D2D35]">
+<img alt="Haze" class="w-full h-full object-cover" data-alt="A portrait of a sleek, stealthy character wearing a high-tech visor and tactical gear. Purple and dark grey color palette. Sharp, brutalist video game character design style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAEfSK4PXZkdNaQFkMVJSBUmkBqxjKL_hfALNO3BJEqeP8mVlJUZMWtzcp_P_Mr2_3ZrMXGn7EwgHcBazN0uSQDVXmTZ3t5h26qspYE0ejGe_Tv01vmCpSHL8-dFtvtLAcTqFOvilRCMcukj760ien7udurxa6gmjYKbkYfyx5Q83GuxkbhuFPnwZteLQKp7FJOSS2c_hBmYrucEuh1e2DDmlS31nEIIXu6hyIgqTsiTvvd6rcP448PH0IGEoVBAMDOea4xULAkc4Sm"/>
+</div>
+<span class="font-label-md text-label-md text-on-surface mb-1">Haze</span>
+<span class="font-mono-data text-mono-data text-primary">59% WR</span>
+<span class="font-body-sm text-[10px] text-on-surface-variant mt-1">82 Matches</span>
+</div>
+</div>
+</div>
+<!-- Recent Matches -->
+<div class="neo-card rounded-lg overflow-hidden flex-1">
+<div class="p-4 border-b border-[#2D2D35] bg-[#1a1a1f]">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Recent Matches</h3>
+</div>
+<div class="flex flex-col">
+<!-- Match Headers -->
+<div class="flex items-center px-4 py-2 bg-[#1a1a1f] border-b border-[#2D2D35]">
+<div class="w-12"></div>
+<div class="flex-1 font-label-md text-label-md text-on-surface-variant">RESULT</div>
+<div class="w-24 text-right font-label-md text-label-md text-on-surface-variant">K / D / A</div>
+<div class="w-20 text-right font-label-md text-label-md text-on-surface-variant">TIME</div>
+</div>
+<!-- Match Rows -->
+<div class="data-row px-4 py-3 flex items-center hover:bg-surface-variant transition-colors cursor-pointer">
+<div class="w-10 h-10 rounded overflow-hidden mr-4 border border-[#2D2D35]">
+<img alt="Vindicta Icon" class="w-full h-full object-cover" data-alt="A small square icon of a female sci-fi sniper character face. Gritty, high contrast, dark background. Suitable for a UI list element." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB6lg1sjDuVYkln5WV0ePe-GbFgkyzJFhuF62H2TfslCsF3UI787wYdx7MD5kXE_HD8iohCXZ9q-9Sth0m2eJkRio_lgJqhKFJ8ORgr4cgwW8-BXdpcM61-ejt64bVanG7kdpqaB4-XCPR4pnaiiDwRyxVkKDGx8RQWsq8fOtY7mYdluhAWy511jeQzfjMeacL1HPpy9-RrmmfSYXCf-R6W3hfFQ5NQNzv9CwpL-ImhuXzewu6p2fQiYvmAXu7AYgtWV3Nc_x8RRqp0"/>
+</div>
+<div class="flex-1">
+<span class="font-label-md text-label-md text-[#4ade80]">WIN</span>
+<div class="font-body-sm text-[12px] text-on-surface-variant">Ranked • Vindicta</div>
+</div>
+<div class="w-24 text-right font-mono-data text-mono-data text-on-surface">14 / 2 / 8</div>
+<div class="w-20 text-right font-body-sm text-[12px] text-on-surface-variant">2h ago</div>
+</div>
+<div class="data-row px-4 py-3 flex items-center hover:bg-surface-variant transition-colors cursor-pointer">
+<div class="w-10 h-10 rounded overflow-hidden mr-4 border border-[#2D2D35]">
+<img alt="Seven Icon" class="w-full h-full object-cover" data-alt="A small square icon of a cloaked sci-fi character with blue lightning. Gritty, high contrast, dark background. Suitable for a UI list element." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCLVR9nEiDDP8wb7t-eZ4ALIdqY5Ufl00fq2_vlDjCi8HDyLilS4nMv_NGDZDIK9bqjc7mmCWRo7w623ej_2yuDcS49c2izCP6v73Sao8L-T2VXezz7vzu1vH4rXIx839z71wdUXMBaU0ZxvGEA-4YdMTNYCrNDaIMqvMKMJCNx2hx7-Q_oEjnzKgk_4C1ruZXysHXAvONyICTbKoRXG9OGoKobxR_Ii3diA6PoP6k4S0lN9z4_1UetPymrbJYj7MQBNCHqrWhXEaJM"/>
+</div>
+<div class="flex-1">
+<span class="font-label-md text-label-md text-[#f87171]">LOSS</span>
+<div class="font-body-sm text-[12px] text-on-surface-variant">Ranked • Seven</div>
+</div>
+<div class="w-24 text-right font-mono-data text-mono-data text-on-surface">8 / 7 / 4</div>
+<div class="w-20 text-right font-body-sm text-[12px] text-on-surface-variant">5h ago</div>
+</div>
+<div class="data-row px-4 py-3 flex items-center hover:bg-surface-variant transition-colors cursor-pointer">
+<div class="w-10 h-10 rounded overflow-hidden mr-4 border border-[#2D2D35]">
+<img alt="Vindicta Icon" class="w-full h-full object-cover" data-alt="A small square icon of a female sci-fi sniper character face. Gritty, high contrast, dark background. Suitable for a UI list element." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAZg-VYb5ejRX0J4APRnK-QVYb5sHyYovVzI8UmhTtdpyFWfnIMvKE_Z3MNYYktfksZxG8iYPuFchXNIXiopa8mEgpBQwImMKTRd0EuDo0KOpSlfuBXhcV7xM8Zn0OjAWhcBptBn8pVEwUoaT-qbB_AB1Axq3acZ6Qjb5_RHl6I19b8BXZMvI_zIRiNYULcDZkEU9_LLdUSO6XBME-Ow4xeLGPSXFicDINz0qKT7fS500-S0pC-WI7v1LlRpcE7Jgv9vPZkHCF4FwY3"/>
+</div>
+<div class="flex-1">
+<span class="font-label-md text-label-md text-[#4ade80]">WIN</span>
+<div class="font-body-sm text-[12px] text-on-surface-variant">Ranked • Vindicta</div>
+</div>
+<div class="w-24 text-right font-mono-data text-mono-data text-on-surface">22 / 4 / 12</div>
+<div class="w-20 text-right font-body-sm text-[12px] text-on-surface-variant">1d ago</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</body></html>

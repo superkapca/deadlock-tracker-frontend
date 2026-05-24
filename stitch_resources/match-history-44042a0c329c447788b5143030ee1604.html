@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Match History - Deadlock Tracker</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-variant": "#353438",
+                        "tertiary-fixed": "#e4e1ec",
+                        "background": "#131316",
+                        "primary": "#ffdca1",
+                        "secondary-fixed-dim": "#c8c5cd",
+                        "surface-tint": "#ffba20",
+                        "primary-container": "#ffb800",
+                        "surface": "#131316",
+                        "inverse-surface": "#e4e1e6",
+                        "on-tertiary-fixed-variant": "#46464e",
+                        "on-primary-fixed-variant": "#5e4200",
+                        "on-background": "#e4e1e6",
+                        "outline": "#9e8f78",
+                        "secondary-container": "#47464d",
+                        "on-secondary-fixed-variant": "#47464d",
+                        "tertiary-container": "#c5c3cd",
+                        "surface-container-high": "#2a2a2d",
+                        "on-error": "#690005",
+                        "error-container": "#93000a",
+                        "on-tertiary-container": "#515059",
+                        "on-surface": "#e4e1e6",
+                        "on-error-container": "#ffdad6",
+                        "surface-container-highest": "#353438",
+                        "tertiary": "#e1dfea",
+                        "inverse-primary": "#7c5800",
+                        "on-primary-container": "#6b4c00",
+                        "secondary": "#c8c5cd",
+                        "surface-container-low": "#1b1b1e",
+                        "primary-fixed-dim": "#ffba20",
+                        "on-primary": "#412d00",
+                        "surface-container": "#1f1f22",
+                        "secondary-fixed": "#e4e1ea",
+                        "surface-container-lowest": "#0e0e11",
+                        "tertiary-fixed-dim": "#c7c5d0",
+                        "surface-dim": "#131316",
+                        "on-tertiary-fixed": "#1b1b22",
+                        "surface-bright": "#39393c",
+                        "on-secondary": "#303036",
+                        "outline-variant": "#514532",
+                        "error": "#ffb4ab",
+                        "inverse-on-surface": "#303033",
+                        "primary-fixed": "#ffdea8",
+                        "on-primary-fixed": "#271900",
+                        "on-secondary-container": "#b6b4bc",
+                        "on-secondary-fixed": "#1b1b21",
+                        "on-tertiary": "#303038",
+                        "on-surface-variant": "#d5c4ab",
+                        "win": "#4ADE80",
+                        "loss": "#F87171"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "gutter": "16px",
+                        "stack-md": "16px",
+                        "margin-desktop": "32px",
+                        "stack-sm": "8px",
+                        "stack-lg": "24px",
+                        "container-max": "1440px",
+                        "margin-mobile": "16px",
+                        "stack-xs": "4px",
+                        "unit": "4px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Space Grotesk"],
+                        "headline-sm": ["Space Grotesk"],
+                        "label-md": ["Space Grotesk"],
+                        "display-lg": ["Space Grotesk"],
+                        "body-lg": ["Space Grotesk"],
+                        "body-md": ["Space Grotesk"],
+                        "body-sm": ["Space Grotesk"],
+                        "mono-data": ["Space Grotesk"],
+                        "headline-md": ["Space Grotesk"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["32px", { "lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "headline-sm": ["20px", { "lineHeight": "1.4", "fontWeight": "600" }],
+                        "label-md": ["12px", { "lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "display-lg": ["48px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "body-md": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "body-sm": ["14px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "mono-data": ["14px", { "lineHeight": "1", "fontWeight": "500" }],
+                        "headline-md": ["24px", { "lineHeight": "1.3", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { background-color: #0F0F12; color: #e4e1e6; }
+        .glass-panel {
+            background-color: rgba(30, 30, 36, 0.8);
+            backdrop-filter: blur(12px);
+            border: 1px solid #2D2D35;
+        }
+        .neo-input:focus {
+            border-color: #FFB800 !important;
+            box-shadow: 2px 2px 0px 0px #FFB800;
+            outline: none;
+        }
+        .neo-button-primary {
+            background-color: #FFB800;
+            color: #0F0F12;
+            border: 1px solid #FFB800;
+            transition: all 0.2s;
+        }
+        .neo-button-primary:hover {
+            box-shadow: 2px 2px 0px 0px rgba(255,184,0,0.5);
+            transform: translate(-1px, -1px);
+        }
+        .neo-button-primary:active {
+            box-shadow: 0px 0px 0px 0px rgba(255,184,0,0.5);
+            transform: translate(1px, 1px);
+        }
+        .neo-button-secondary {
+            background-color: transparent;
+            color: #e4e1e6;
+            border: 1px solid #2D2D35;
+            transition: all 0.2s;
+        }
+        .neo-button-secondary:hover {
+            border-color: #FFB800;
+            color: #FFB800;
+        }
+        .table-row { border-bottom: 1px solid #2D2D35; }
+        .table-row:last-child { border-bottom: none; }
+        .table-row:hover { background-color: rgba(45, 45, 53, 0.3); }
+        .status-win { color: #4ADE80; }
+        .status-loss { color: #F87171; }
+        
+        /* Custom scrollbar for Webkit */
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #0F0F12; }
+        ::-webkit-scrollbar-thumb { background: #2D2D35; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #47464d; }
+    </style>
+</head>
+<body class="antialiased min-h-screen flex font-body-md">
+<!-- SideNavBar -->
+<nav class="fixed left-0 top-0 h-full flex flex-col h-screen w-64 border-r border-outline-variant border-r border-outline-variant bg-surface-container-low hidden md:flex z-50">
+<div class="p-6">
+<div class="text-headline-md font-headline-md font-bold text-primary dark:text-primary tracking-tight mb-2">Deadlock Tracker</div>
+<div class="text-on-surface-variant font-label-md text-label-md uppercase">Elite Analytics</div>
+</div>
+<div class="flex-1 px-4 py-4 space-y-2 overflow-y-auto">
+<!-- Search -->
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-variant hover:text-on-surface transition-colors font-headline-sm text-headline-sm font-label-md text-label-md rounded-lg" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">search</span>
+<span>Search</span>
+</a>
+<!-- Profile (Active) -->
+<a class="flex items-center gap-3 px-4 py-3 bg-primary text-on-primary rounded-lg font-bold font-headline-sm text-headline-sm font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">person</span>
+<span>Profile</span>
+</a>
+<!-- Matches -->
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-variant hover:text-on-surface transition-colors font-headline-sm text-headline-sm font-label-md text-label-md rounded-lg" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">sports_esports</span>
+<span>Matches</span>
+</a>
+<!-- Heroes -->
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-variant hover:text-on-surface transition-colors font-headline-sm text-headline-sm font-label-md text-label-md rounded-lg" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">shield</span>
+<span>Heroes</span>
+</a>
+<!-- Rank -->
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-variant hover:text-on-surface transition-colors font-headline-sm text-headline-sm font-label-md text-label-md rounded-lg" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">trending_up</span>
+<span>Rank</span>
+</a>
+<!-- Assets -->
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-variant hover:text-on-surface transition-colors font-headline-sm text-headline-sm font-label-md text-label-md rounded-lg" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">inventory_2</span>
+<span>Assets</span>
+</a>
+</div>
+<div class="p-4 border-t border-outline-variant">
+<button class="w-full py-3 neo-button-primary rounded-DEFAULT font-label-md text-label-md uppercase flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[18px]">refresh</span>
+                Refresh API Data
+            </button>
+</div>
+</nav>
+<!-- Main Content Wrapper -->
+<div class="flex-1 flex flex-col md:ml-64 min-h-screen">
+<!-- TopNavBar -->
+<header class="sticky top-0 z-40 flex items-center justify-between px-margin-desktop h-16 w-full border-b border-outline-variant backdrop-blur-md bg-surface/80">
+<div class="flex items-center gap-4 hidden md:flex">
+<span class="text-on-surface-variant font-mono-data text-mono-data">Player ID: <span class="text-on-surface">SHROUD-8849</span></span>
+</div>
+<!-- Mobile Brand (Visible only on mobile) -->
+<div class="md:hidden text-headline-sm font-headline-sm font-bold text-primary tracking-tight">Deadlock Tracker</div>
+<div class="flex items-center gap-6">
+<div class="text-on-surface-variant font-label-md text-label-md flex items-center gap-2 border px-3 py-1 border-outline-variant rounded-full bg-[#1E1E24]">
+<span class="w-2 h-2 rounded-full bg-primary-container animate-pulse"></span>
+                    API Status: Online
+                </div>
+<div class="flex items-center gap-4 text-on-surface-variant">
+<button class="hover:text-primary transition-colors focus-within:ring-1 focus-within:ring-primary rounded-full p-1">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="hover:text-primary transition-colors focus-within:ring-1 focus-within:ring-primary rounded-full p-1">
+<span class="material-symbols-outlined">settings</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Main Canvas -->
+<main class="flex-1 p-margin-mobile md:p-margin-desktop overflow-x-hidden">
+<!-- Page Header -->
+<div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-stack-lg gap-4">
+<div>
+<h1 class="font-display-lg text-display-lg text-on-surface mb-stack-xs">Match History</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">Showing latest competitive matches for Shroud.</p>
+</div>
+<button class="neo-button-secondary px-4 py-2 rounded-DEFAULT font-label-md text-label-md uppercase flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px]">download</span>
+                    Export CSV
+                </button>
+</div>
+<!-- Filters & Search Toolbar -->
+<div class="glass-panel rounded-lg p-4 mb-stack-lg flex flex-col xl:flex-row gap-4 items-center justify-between">
+<div class="flex flex-wrap gap-4 w-full xl:w-auto">
+<!-- Hero Filter -->
+<div class="relative w-full sm:w-auto">
+<select class="neo-input w-full sm:w-48 bg-surface border border-outline-variant text-on-surface font-body-sm text-body-sm rounded-DEFAULT px-3 py-2 appearance-none">
+<option value="">All Heroes</option>
+<option value="wraith">Wraith</option>
+<option value="infernus">Infernus</option>
+<option value="vindicta">Vindicta</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-2.5 text-on-surface-variant pointer-events-none text-[20px]">expand_more</span>
+</div>
+<!-- Result Filter -->
+<div class="relative w-full sm:w-auto">
+<select class="neo-input w-full sm:w-40 bg-surface border border-outline-variant text-on-surface font-body-sm text-body-sm rounded-DEFAULT px-3 py-2 appearance-none">
+<option value="">All Results</option>
+<option value="win">Win</option>
+<option value="loss">Loss</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-2.5 text-on-surface-variant pointer-events-none text-[20px]">expand_more</span>
+</div>
+<!-- Date Range -->
+<div class="relative w-full sm:w-auto">
+<input class="neo-input w-full sm:w-48 bg-surface border border-outline-variant text-on-surface font-body-sm text-body-sm rounded-DEFAULT px-3 py-2 [&amp;::-webkit-calendar-picker-indicator]:filter [&amp;::-webkit-calendar-picker-indicator]:invert" type="date" value="2023-10-01"/>
+</div>
+</div>
+<!-- Search Match ID -->
+<div class="relative w-full xl:w-64">
+<span class="material-symbols-outlined absolute left-3 top-2.5 text-on-surface-variant text-[20px]">search</span>
+<input class="neo-input w-full bg-surface border border-outline-variant text-on-surface font-mono-data text-mono-data rounded-DEFAULT pl-10 pr-3 py-2" placeholder="Search Match ID..." type="text"/>
+</div>
+</div>
+<!-- Data Table -->
+<div class="glass-panel rounded-lg overflow-x-auto">
+<table class="w-full text-left whitespace-nowrap">
+<thead>
+<tr class="bg-[#1E1E24] border-b border-[#2D2D35]">
+<th class="px-6 py-4 font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Hero</th>
+<th class="px-6 py-4 font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Result</th>
+<th class="px-6 py-4 font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">K / D / A</th>
+<th class="px-6 py-4 font-label-md text-label-md text-on-surface-variant uppercase tracking-wider text-right">Net Worth</th>
+<th class="px-6 py-4 font-label-md text-label-md text-on-surface-variant uppercase tracking-wider text-right">Duration</th>
+<th class="px-6 py-4 font-label-md text-label-md text-on-surface-variant uppercase tracking-wider text-right">Match ID</th>
+<th class="px-6 py-4 font-label-md text-label-md text-on-surface-variant uppercase tracking-wider text-right">Date</th>
+</tr>
+</thead>
+<tbody class="font-mono-data text-mono-data text-on-surface">
+<!-- Row 1 -->
+<tr class="table-row">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-DEFAULT overflow-hidden border border-[#2D2D35]">
+<img alt="Hero Portrait" class="w-full h-full object-cover" data-alt="A stylized digital portrait of a sci-fi sniper character in a dark, moody environment. The character wears a dark tactical suit with subtle neon accents. The background is a blurred, high-tech urban setting. The lighting is dramatic, emphasizing the character's focus and intensity, fitting a high-end esports aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBOgc_PowpWerp62_pJNJw6VWu8IMylK-jv4Vp1VUTR_9H2z-ZKFT4AEjjMjdP-TiWsyKtPyh5WpFyONScpAnjJif_DjLonerUM3tgA78VVLCs2tQ60I2WN8pqPz0ZEcDMwU9Z-Dca9884YfyhSR0VBd0F7gmjTxk65PPkRt1ESkputzSXC321aWHHeIMbdE-a2_GY6pAcP2M0thwQ_rHUvP_om2EDH0RVxCJz2C0QxE0YRt0U_v0BfG-B7hmX2dGLHIqaY1iJT1Oz9"/>
+</div>
+<span class="font-headline-sm text-body-md font-semibold">Vindicta</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="status-win font-bold">WIN</span>
+</td>
+<td class="px-6 py-4">
+                                24 / <span class="text-on-surface-variant">3</span> / 12
+                            </td>
+<td class="px-6 py-4 text-right text-[#FFB800]">
+                                42,500
+                            </td>
+<td class="px-6 py-4 text-right">
+                                34:12
+                            </td>
+<td class="px-6 py-4 text-right text-on-surface-variant hover:text-on-surface cursor-pointer">
+                                #8849201A
+                            </td>
+<td class="px-6 py-4 text-right text-on-surface-variant">
+                                Oct 24, 2023
+                            </td>
+</tr>
+<!-- Row 2 -->
+<tr class="table-row">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-DEFAULT overflow-hidden border border-[#2D2D35]">
+<img alt="Hero Portrait" class="w-full h-full object-cover" data-alt="A stylized digital portrait of a heavy assault character in a dark, industrial setting. The character wears bulky, dark grey armor with glowing orange accents. The lighting is harsh and directional, highlighting the textures of the armor. The mood is aggressive and competitive, suitable for a dark-mode esports interface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDfP7PFRNpT6VUGhkET1IP6lP10fOnzcUkyGKLwD5ignFB7IAf8bnFJzx39xT-OXkUR8J-SAfRl5dLRXS9hyJFAGSfeItjvChPFWurR_l2lKTxwUfwgrWc8NH6cKVBfvJ183gsgtpgYZUGh-O384yD-e2IqkNOv9IlnJUEg65Sbvc3PgTn-HF9pO6qzPPuEYBaLTiPVH-_uEBfAA2ntndyWKIl-J5O7DFL9p_jDuERmBfjZ8xsCl2b3Wkd5rADRsu80-g0v-1W_gCTm"/>
+</div>
+<span class="font-headline-sm text-body-md font-semibold">Infernus</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="status-loss font-bold">LOSS</span>
+</td>
+<td class="px-6 py-4">
+                                8 / <span class="text-on-surface-variant">11</span> / 4
+                            </td>
+<td class="px-6 py-4 text-right text-[#FFB800]">
+                                18,200
+                            </td>
+<td class="px-6 py-4 text-right">
+                                28:45
+                            </td>
+<td class="px-6 py-4 text-right text-on-surface-variant hover:text-on-surface cursor-pointer">
+                                #8849201B
+                            </td>
+<td class="px-6 py-4 text-right text-on-surface-variant">
+                                Oct 23, 2023
+                            </td>
+</tr>
+<!-- Row 3 -->
+<tr class="table-row">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-DEFAULT overflow-hidden border border-[#2D2D35]">
+<img alt="Hero Portrait" class="w-full h-full object-cover" data-alt="A stylized digital portrait of an agile, stealthy character in a neon-lit alleyway. The character wears a sleek, dark bodysuit. Subtle blue neon lights reflect on the suit. The environment is dark and atmospheric, conveying a sense of speed and precision, matching a premium gaming tracker UI." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC-Rwgaqg6DmEj1GbH-JFwVkL4bTB3efUcKM6R2KQ9fndqmwRpfsggvSt4tAYSUUvxS1EHpzdLjw3nGi1iODNnI7ibfbe5-r--fOjicOJ6TsUJBKaGc0ek4bkeGiftMLn505w5YTrY9vYyaXl-IDjLnqD2Txcr3r1B-XQOBU_oaQtTYqHKscy-olKuOtXjMmIKcWXtrZoSY6VPk1ihupJcl39_9IU8Wp03AgCoohcFqtOie8yGZALUQ5NzYb06gw8wFcpT8BJlkz7je"/>
+</div>
+<span class="font-headline-sm text-body-md font-semibold">Wraith</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="status-win font-bold">WIN</span>
+</td>
+<td class="px-6 py-4">
+                                15 / <span class="text-on-surface-variant">2</span> / 18
+                            </td>
+<td class="px-6 py-4 text-right text-[#FFB800]">
+                                31,150
+                            </td>
+<td class="px-6 py-4 text-right">
+                                41:05
+                            </td>
+<td class="px-6 py-4 text-right text-on-surface-variant hover:text-on-surface cursor-pointer">
+                                #8849201C
+                            </td>
+<td class="px-6 py-4 text-right text-on-surface-variant">
+                                Oct 22, 2023
+                            </td>
+</tr>
+<!-- Row 4 -->
+<tr class="table-row">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-DEFAULT overflow-hidden border border-[#2D2D35]">
+<img alt="Hero Portrait" class="w-full h-full object-cover" data-alt="A stylized digital portrait of a sci-fi sniper character in a dark, moody environment. The character wears a dark tactical suit with subtle neon accents. The background is a blurred, high-tech urban setting. The lighting is dramatic, emphasizing the character's focus and intensity, fitting a high-end esports aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC7g6c6knLzXw69fWbCwbkCEIU3tMA7r78y87LO-9YMj1LUEnIBCd7IJfITnkmamLp--QERRNQlNv5NokvbpkmSldnINIE_PkOm1IuSqaxZmGE0Tz-rqggHKQf0-PzUWxC5VTPkfqzkxJnu0UcH8KazIHV2VXrusfGrgaiGy4ZRkvTHOqa9nwLeYDCbodnu5x5X3z3UiXnUjx5QI_fmHVS1k0jgHIxT15hSl8UyCH_0DERXr-iqT6SBWnbCvZVRqQ7tAuQ3d2BYuZ1g"/>
+</div>
+<span class="font-headline-sm text-body-md font-semibold">Vindicta</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="status-win font-bold">WIN</span>
+</td>
+<td class="px-6 py-4">
+                                19 / <span class="text-on-surface-variant">5</span> / 8
+                            </td>
+<td class="px-6 py-4 text-right text-[#FFB800]">
+                                38,900
+                            </td>
+<td class="px-6 py-4 text-right">
+                                32:20
+                            </td>
+<td class="px-6 py-4 text-right text-on-surface-variant hover:text-on-surface cursor-pointer">
+                                #8849201D
+                            </td>
+<td class="px-6 py-4 text-right text-on-surface-variant">
+                                Oct 20, 2023
+                            </td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination -->
+<div class="flex items-center justify-between mt-stack-md px-2">
+<div class="font-body-sm text-body-sm text-on-surface-variant">
+                    Showing <span class="text-on-surface font-mono-data">1-4</span> of <span class="text-on-surface font-mono-data">248</span> matches
+                </div>
+<div class="flex items-center gap-2">
+<button class="neo-button-secondary w-8 h-8 flex items-center justify-center rounded-DEFAULT disabled:opacity-50 disabled:cursor-not-allowed" disabled="">
+<span class="material-symbols-outlined text-[18px]">chevron_left</span>
+</button>
+<button class="w-8 h-8 flex items-center justify-center rounded-DEFAULT bg-[#1E1E24] border border-primary text-primary font-mono-data text-mono-data">
+                        1
+                    </button>
+<button class="w-8 h-8 flex items-center justify-center rounded-DEFAULT hover:bg-[#1E1E24] border border-transparent text-on-surface-variant font-mono-data text-mono-data transition-colors">
+                        2
+                    </button>
+<button class="w-8 h-8 flex items-center justify-center rounded-DEFAULT hover:bg-[#1E1E24] border border-transparent text-on-surface-variant font-mono-data text-mono-data transition-colors">
+                        3
+                    </button>
+<span class="text-on-surface-variant">...</span>
+<button class="neo-button-secondary w-8 h-8 flex items-center justify-center rounded-DEFAULT">
+<span class="material-symbols-outlined text-[18px]">chevron_right</span>
+</button>
+</div>
+</div>
+</main>
+</div>
+</body></html>
